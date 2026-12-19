@@ -29,10 +29,14 @@ python tools/build.py
 
 ```sh
 python tools/build_web.py
-node --test tools/test_web.cjs
+node --test tools/test_web.cjs tools/test_ai.cjs
 ```
 
 构建会重新生成 `docs/guides.js`，再把网页、样式、脚本与插画合并为 `dist/paper-workbench.html`。网页测试使用 Node.js 20 或更高版本，无需安装 npm 包。手动验证时请用虚构数据检查刷新、增删表格行、切换论文、导出再导入和手机布局。不要把浏览器存储和测试下载物提交到仓库。
+
+## AI 助手
+
+`docs/ai-prompts.js` 管理分阶段任务，`docs/ai-auth.js` 处理 OpenRouter 用户授权，`docs/ai.js` 管理预览、模型请求和用户确认后的写回。不要将任何用户密钥、助手请求或未采纳的模型回复写入永久存储、日志或导出文件。新增服务时核对页面的连接白名单与接口地址，确认密钥只能发往用户选择的服务。使用模拟凭据测试授权成功、取消、过期、跨窗口隔离、网络错误和中止请求。
 
 ## 许可与来源
 

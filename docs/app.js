@@ -7,6 +7,7 @@ const fields = sections.flatMap(s => s.groups.flatMap(g => g.fields));
 const $ = selector => document.querySelector(selector);
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const glyphs = {
+  spark:'<path d="M10 3c.9 6 2.6 8 8 9-5.4 1-7.1 3-8 9-1-6-2.6-8-8-9 5.4-1 7-3 8-9Z"/><path d="M19 2v6m-3-3h6M20 16v4m-2-2h4"/>',
   help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5.4 1.8c-.8 1-2.4 1.2-2.4 3M12 17h.01"/>',
   github:'<path d="M9 21.5v-3.7c-4.2 1.4-4.2-2.2-6-2.8m12 6.5v-3.7a3.4 3.4 0 0 0-.9-2.4c3-.3 6.2-1.5 6.2-6.4a4.9 4.9 0 0 0-1.4-3.5 4.6 4.6 0 0 0-.1-3.5s-1.2-.4-3.8 1.4a13.6 13.6 0 0 0-6 0C6.4 1.6 5.2 2 5.2 2a4.6 4.6 0 0 0 0 3.5A5 5 0 0 0 3.7 9c0 4.9 3.2 6.1 6.2 6.4a3.5 3.5 0 0 0-.9 2.4"/>',
   books:'<path d="M4 4v16M8 4v16M12 6v14M16 4l4 16M3 8h6M3 16h6M16.8 8l3-.8"/>',
@@ -137,6 +138,7 @@ window.addEventListener("storage",e=>{
   if(!e.key?.startsWith(key("")))return;
   const index=papers.findIndex(p=>key(p.id)===e.key);
   if(key(active.id)===e.key){
+    window.PaperAssistant?.close();
     // Detach this open draft so further typing cannot overwrite another tab.
     if(!nowSaving && e.newValue){
       try{
@@ -204,7 +206,8 @@ function formField(f){
       control=`<input ${base} type="${f.type}" placeholder="${esc(f.placeholder)}" value="${esc(v)}">`;
   }
   const caption=["table","checks"].includes(f.type)?`<div class="label">${label}</div>`:`<label for="f-${f.id}">${label}</label>`;
-  return `<div class="field${f.half?" half":""}" id="wrap-${f.id}">${caption+control}</div>`;
+  const cap=f.type==="area" ? `<div class="ai-caption">${caption}${btn("assistant",icon("spark")+"AI","ai-inline",f.id,"请 AI 帮我处理"+f.label)}</div>` : caption;
+  return `<div class="field${f.half?" half":""}" id="wrap-${f.id}">${cap+control}</div>`;
 }
 function info(){
   const props=[["当前阶段",stageName(active)],["负责人",active.owner],["目标期刊",active.journal],["截止日期",active.due]];
@@ -246,7 +249,7 @@ function render(){
         <section class="hint box"><h2>${icon("bulb")}写作提示</h2><p>${esc(sec.tip)}</p>
         ${btn("guide","阅读阶段指南"+icon("arrow"),"text-btn")}</section>
         <section class="details box" id="details">${info()}</section>
-        <div class="privacy">${icon("lock")}内容仅保存在当前浏览器</div>
+        <div class="privacy">${icon("lock")}草稿保存在当前浏览器</div>
       </aside>
     </div>`;
   resizeTexts($("#page"));
@@ -417,7 +420,9 @@ function help(){
   <h3>按需要填写</h3><p>从侧栏进入任意阶段。示例只供参考，不会写进你的记录。勾选自查项后，在页面末尾点「标记完成」更新进度。切换页面不影响已完成的阶段。综述专题可随时使用。</p>
   <h3>如何带走或继续编辑</h3><p>点「导出」选择 Word、Markdown 或打印为 PDF。把 Markdown 放入 Obsidian 学术论文工作台的「论文记录」文件夹，它就会出现在论文进度表里。</p>
   <p>换电脑、浏览器或网站地址前，先导出每篇论文的 JSON 备份。在新环境点击「导入」，将创建一份独立记录。</p>
-  <h3>本地保存</h3><p>文字只存于当前浏览器的本地存储。清理站点数据、使用无痕窗口或更换离线文件位置，可能导致无法找回内容。建议定期导出备份，不要在公用设备上填写保密资料。</p>
+  <h3>使用 AI 助手</h3><p>点击上方「AI 助手」选择阶段任务，也可以从某个字段旁的 AI 按钮进入。核对材料，选用自己的 OpenRouter、DeepSeek 或本机模型。只有点击「生成建议」才把预览中的文字交给所选服务。复制提示词无需连接。</p>
+  <p>请先去掉姓名、稿号与保密信息。不要向外部服务发送未经许可的材料。先核对建议再决定是否写入。断开连接会清除本页密钥，若要撤销授权请到服务商的密钥管理页。</p>
+  <h3>本地保存</h3><p>稿件保存在当前浏览器的本地存储，不同账号在同一浏览器配置下可见相同的草稿。清理站点数据、使用无痕窗口或更换离线文件位置，可能导致无法找回内容。建议定期导出备份，不要在公用设备上填写保密资料。</p>
   <a href="https://github.com/han949/obsidian-paper-workbench" target="_blank" rel="noreferrer">查看开源项目和 Obsidian 模板 ↗</a></article>`);
 }
 function goTo(id){
@@ -452,6 +457,7 @@ document.addEventListener("click",e=>{
       setTimeout(()=>resizeTexts(),150);break;
     case "add-row":changeRows(v);break;
     case "remove-row":{const [id,i]=v.split(":");changeRows(id,+i);break}
+    case "assistant":PaperAssistant.open(v);break;
     case "papers":paperList();break;
     case "new":addPaper(fresh());$("#m-title")?.focus();break;
     case "metadata":metadata();break;
@@ -475,4 +481,23 @@ $("#shade").onclick=()=>document.body.classList.remove("nav-open");
 document.addEventListener("keydown",e=>{if(e.key==="Escape")document.body.classList.remove("nav-open")});
 restore();
 render();
+PaperAssistant.init({
+  notice:toast,
+  read:()=>({id:active.id,section:current(),title:active.title,values:active.values}),
+  valid:s=>!!s&&s.id===active.id&&s.section.id===page&&s.values===active.values,
+  ready:()=>!modal.open,
+  flush(){flush();return storageOK},
+  apply(s,id,value){
+    if(!this.valid(s))return false;
+    const field=document.getElementById("f-"+id);
+    if(!field||field.dataset.field!==id)return false;
+    field.value=value;
+    updateField(field);
+    requestAnimationFrame(()=>{
+      field.focus({preventScroll:true});
+      field.scrollIntoView({block:"center",behavior:"smooth"});
+    });
+    return true;
+  }
+});
 })();

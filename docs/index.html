@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#205947">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src https://openrouter.ai https://api.deepseek.com http://127.0.0.1:11434 http://127.0.0.1:8080; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>学术论文工作台</title>
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -39,6 +39,7 @@
         </button>
         <div class="spacer"></div>
         <button id="save-state" data-action="help" aria-label="查看本地保存说明"></button>
+        <button class="btn ai-launch" data-action="assistant" aria-label="AI 助手"><span data-icon="spark"></span>AI<span>助手</span></button>
         <button class="btn plain" data-action="import" title="导入 JSON 备份" aria-label="导入备份"><span data-icon="upload"></span><span>导入</span></button>
         <button class="btn primary" data-action="export" aria-label="导出论文"><span data-icon="download"></span>导出<span data-icon="down"></span></button>
       </header>
@@ -53,6 +54,9 @@
   <script src="fields.js"></script>
   <script src="guides.js"></script>
   <script src="export.js"></script>
+  <script src="ai-prompts.js"></script>
+  <script src="ai-auth.js"></script>
+  <script src="ai.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

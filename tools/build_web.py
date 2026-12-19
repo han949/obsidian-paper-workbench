@@ -23,7 +23,7 @@ def inline():
         page = page.replace(f'"{name}"', f'"data:image/svg+xml;base64,{data}"')
 
     hashes = []
-    for name in ("fields.js", "guides.js", "export.js", "app.js"):
+    for name in ("fields.js", "guides.js", "export.js", "ai-prompts.js", "ai-auth.js", "ai.js", "app.js"):
         code = (WEB / name).read_text(encoding="utf-8")
         if re.search("</script", code, re.I):
             raise ValueError(f"脚本不能直接内嵌：{name}")

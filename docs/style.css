@@ -248,3 +248,69 @@ small{font-size:12px;color:var(--muted);display:block;margin-top:2px}
  #print th,#print td{padding:5pt}
  #print tr{break-inside:avoid}
 }
+/* Field-level and stage-level AI assistance */
+.toolbar .ai-launch{color:#1c5744;background:#eaf3ec;gap:6px;margin-left:9px;border:1px solid #d4e5d9;font-weight:600}
+.ai-launch span:last-child{margin-left:-2px}
+.toolbar .ai-launch:hover,.ai-inline:hover{background:#daebde}
+.toolbar .plain{margin-left:0}
+.ai-caption,.ai-line,.ai-actions,.ai-connection,#ai-tasks{display:flex;align-items:center;gap:10px}
+.ai-caption{justify-content:space-between;margin-bottom:7px}
+.ai-caption label:not(.check),#assistant .ai-line label{margin-bottom:0}
+.ai-inline{display:flex;align-items:center;gap:3px;color:var(--green);border-radius:6px;font-size:13px;font-weight:600;padding:1px 8px;background:#f0f6f1}
+.ai-inline .ico{width:14px;height:14px}
+#assistant{width:min(670px,96vw);font-size:15px;max-height:min(94dvh,940px)}
+#assistant h2 .ico{color:#34795d}
+#ai-title span{font-size:14px;padding-left:12px;border-left:1px solid #d4ddd6;color:#566a60;font-weight:500}
+#assistant .dialog-head{padding:14px 23px}
+#assistant .icon{font-size:23px;font-weight:400}
+#assistant .dialog-body{padding:20px 25px 24px}
+#assistant input,#assistant textarea,#assistant select{font-size:15px}
+#assistant textarea{line-height:1.65;min-height:78px;padding:10px 12px}
+#assistant small,#ai-policy,#ai-task-note,#ai-provider-note{color:#53665a;line-height:1.7;font-size:14px}
+#ai-config section{margin:18px 0 10px}
+#ai-signin,.ai-connection,#ai-state{background:#eef5f0;border:1px solid #dfeae2;border-radius:10px;color:#244f3e}
+#ai-signin{padding:15px}
+#ai-signin small{margin-top:9px}
+#ai-provider-note{margin-top:10px}
+#ai-key-link{font-size:14px;float:right;font-weight:400}
+#ai-setup-error{color:#963714;margin:10px 0}
+.ai-connection{padding:9px 13px}
+#ai-connected{font-size:14px;margin-right:auto;overflow-wrap:anywhere;font-weight:550}
+.ai-connection .text-btn{flex-shrink:0;font-size:14px;padding:2px}
+#ai-disconnect{color:#5f7166}
+#ai-tasks{margin:18px 0 8px;gap:8px;flex-wrap:wrap}
+#ai-tasks button{font-size:14px;background:white;border-radius:8px;padding:6px 12px;color:#456351;border:1px solid #d3dfd7}
+#ai-tasks button:hover{background:#f2f6f2}
+#ai-tasks button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+#ai-task-note{margin-bottom:15px;line-height:1.65}
+#assistant button:disabled{opacity:.5;cursor:default}
+.ai-line{justify-content:space-between;margin-bottom:8px}
+#assistant .ai-line select{width:auto;max-width:60%;height:34px;color:#285942;font-size:14px;padding:3px 8px}
+.ai-counter{margin:4px 0 11px;font-size:13px;color:#718075}
+#assistant details{margin:12px 0 6px;font-size:14px}
+#assistant summary{cursor:pointer;color:var(--green);width:fit-content}
+#ai-preview{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7f4;margin:10px 0;padding:12px;border-radius:8px;max-height:200px;overflow:auto}
+#ai-policy{font-size:13px}
+.ai-actions{justify-content:flex-end;margin-top:15px;gap:10px;flex-wrap:wrap}
+#ai-state{font-size:14px;padding:11px 13px;margin-top:13px}
+#ai-state.bad{color:#932f17;background:#fff3ea;border-color:#f4decd}
+#ai-result{margin-top:17px}
+#ai-result small{margin-top:6px}
+#ai-answer{min-height:192px}
+.ai-target{margin-top:12px}
+#assistant .ai-target select{width:60%}
+@media(max-width:1020px){.toolbar .ai-launch{margin-left:0}#save-state span{display:none}.toolbar{gap:8px}}
+@media(max-width:680px){
+ .toolbar{gap:4px}.toolbar .ai-launch{padding:0 8px;gap:4px}.ai-launch span:last-child{display:none}
+ .paper-picker{flex:1;min-width:0}.paper-picker+#spacer{display:none}
+ #assistant .dialog-head{padding:9px 14px}
+ #assistant .dialog-body{padding:14px}
+ #assistant textarea,#assistant input,#assistant select{font-size:16px}
+ #assistant .ai-line select{max-width:54%;font-size:13px}
+ #ai-tasks{gap:5px;margin-top:14px}
+ #ai-tasks button{padding:5px 8px}
+ .ai-actions{gap:6px}.ai-actions .btn{padding:0 10px;font-size:14px}
+ #ai-result .ai-actions{display:grid;grid-template-columns:1fr 1fr}
+ .ai-connection{padding:7px 10px;gap:6px}
+}
+@media(max-width:410px){.toolbar .ai-launch .ico{display:none}.toolbar .primary .ico{display:none}.toolbar .primary{padding:0 9px}#assistant .ai-line label{font-size:14px}}

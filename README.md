@@ -1,6 +1,6 @@
 # 学术论文工作台
 
-一套从研究构思到期刊发表的中文工作台。九个阶段都能直接填写，旁边可以查做法、看示例。网页可独立使用，也可以接入 Obsidian。
+一套从研究构思到期刊发表的中文工作台。九个阶段都能直接填写，旁边可以查做法、看示例。每位访客可以连接自己的 AI 助手。网页可独立使用，也可以接入 Obsidian。
 
 **[打开网页，开始填写](https://han949.github.io/obsidian-paper-workbench/)**　·　[下载单文件离线版](https://github.com/han949/obsidian-paper-workbench/releases/latest/download/paper-workbench.html)　·　[下载 Obsidian 工作台 ZIP](https://github.com/han949/obsidian-paper-workbench/releases/latest/download/obsidian-paper-workbench.zip)
 
@@ -14,6 +14,25 @@
 **保存位置**　草稿只保存在当前浏览器，不会自动同步、上传到 GitHub 或写入本地 Obsidian 库。无痕模式、清除网站数据、移动离线文件等可能使草稿不可用。建议定期备份。离线版只需用浏览器打开下载的 HTML 文件。
 
 [查看完整路线图](vault/00-论文发表路线图.md)　·　[查看 Obsidian 使用说明](vault/使用说明.md)
+
+## 让 AI 帮我写这篇论文
+
+从页面顶部点 **AI 助手**，或点某段文字旁的 **AI**。九个阶段和综述专题各有三项任务，涵盖收窄选题、核查证据、构思对照、起草摘要、回复审稿人等。也可以直接提问。
+
+1. 点「连接模型」，选择自己的服务。完成连接后，确认显示的服务和模型名。
+2. 从已填写的字段添加材料，或自己粘贴一小段。可以删去不适合分享的细节。展开「查看发给模型的完整文字」，核对后点「生成建议」。
+3. 可编辑建议、复制或继续追问。选择要写入的位置，点「追加到表单」或「替换原文」。替换已有文字需要确认。关闭助手会丢弃未写入的建议。
+4. 如果暂时没有可用的模型，可以复制提示词，自己选择在哪里使用。普通填表和导出始终无需登录。
+
+| 连接方式 | 如何使用 | 注意事项 |
+| --- | --- | --- |
+| [OpenRouter 账号授权](https://openrouter.ai/docs/guides/overview/auth/oauth) | 在线版点「用 OpenRouter 账号登录」，确认授权后返回。也可直接填写个人密钥。 | 使用 [openrouter/free](https://openrouter.ai/openrouter/free)。具体模型和服务商可能变化，受账号限制。工作台不自动改用收费模型。授权预填 1 小时与 0.01 美元上限，请在授权页核对。 |
+| [DeepSeek](https://api-docs.deepseek.com/) | 填写自己的 API Key，浏览器向 DeepSeek 发送请求。 | 使用 deepseek-flash，按各自的 API 账户计费。 |
+| [Ollama](https://docs.ollama.com/openai) 或 [llama.cpp](https://github.com/ggml-org/llama.cpp/tree/master/tools/server) | 先在自己的电脑启动本地服务，填写已加载的模型名。 | 工作台固定访问本机 127.0.0.1 的 11434 或 8080 端口。需要浏览器及本地服务允许来自工作台的请求。仅允许可信来源，请勿对外开放本机端口。 |
+
+**隐私与账户**　每人使用自己的 AI 账户或本机服务。网页没有共享密钥。登录和连接不会自动提交稿件。云端生成时，所选服务会收到预览中的任务、要求和材料。各方的数据留存和训练政策可能不同，使用 OpenRouter 前请检查[数据政策](https://openrouter.ai/docs/guides/privacy/provider-logging)。审稿来信、个人信息及未获许可的材料请勿交给外部服务。AI 无法替代原文核查，所有引用、数据和改稿承诺都要自行确认。
+
+密钥只在当前页面内存中使用。刷新或断开后需重新连接，服务商侧的授权可到相应账户管理页撤销。账号跳转期间助手草稿会暂存在当前标签页，返回后清除。论文仍按浏览器本地存储，切换 AI 账号不会切换本地论文库。多人共用电脑时请各自使用独立的浏览器配置。离线文件可以直接填表、使用本机服务或复制提示词，调用云端服务需要联网。
 
 ## 先用一道题试试
 
