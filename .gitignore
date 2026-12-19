@@ -1,0 +1,20 @@
+# 私人工作库、真实论文、配置和附件
+.obsidian/
+.trash/
+论文记录/
+*.pdf
+*.docx
+*.doc
+*.zip
+*.tex
+*.bib
+*.ris
+*.enl
+.DS_Store
+Thumbs.db
+.env
+.env.*
+__pycache__/
+*.py[cod]
+dist/
+.venv/

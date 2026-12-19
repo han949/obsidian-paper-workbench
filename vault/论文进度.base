@@ -1,0 +1,51 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("论文记录")
+    - file.hasTag("论文发表/单篇记录")
+properties:
+  file.name:
+    displayName: 论文短题
+views:
+  - type: table
+    name: 在写与在投
+    filters: note.阶段 != "已发表"
+    order:
+      - file.name
+      - 阶段
+      - 下一步
+      - 期限
+      - 负责人
+      - 期刊
+    sort:
+      - property: 期限
+        direction: ASC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: 七天内到期和已逾期
+    filters:
+      and:
+        - note.阶段 != "已发表"
+        - note.期限
+        - date(note.期限) <= today() + "7d"
+    order:
+      - file.name
+      - 期限
+      - 下一步
+      - 负责人
+      - 阶段
+    sort:
+      - property: 期限
+        direction: ASC
+  - type: table
+    name: 已发表
+    filters: note.阶段 == "已发表"
+    order:
+      - file.name
+      - 期刊
+      - 发表日期
+      - 文章链接
+    sort:
+      - property: 发表日期
+        direction: DESC
