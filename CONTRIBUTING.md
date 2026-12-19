@@ -23,6 +23,17 @@ python tools/build.py
 
 发布包只包含清单内的内容、空的「论文记录」文件夹、自动生成的模板目录设置、来源与许可。不要在仓库目录中撰写私人稿件。构建清单只控制 ZIP，提交前还要检查 Git 的暂存内容。
 
+## 网页与单文件离线版
+
+网页由 `docs/` 提供，直接打开 `docs/index.html` 即可试用。在 `docs/fields.js` 维护表单，已有字段 ID 和勾选项的次序会影响旧备份的读取，修改时请考虑兼容性。指南与示例在 `vault/` 下维护。
+
+```sh
+python tools/build_web.py
+node --test tools/test_web.cjs
+```
+
+构建会重新生成 `docs/guides.js`，再把网页、样式、脚本与插画合并为 `dist/paper-workbench.html`。网页测试使用 Node.js 20 或更高版本，无需安装 npm 包。手动验证时请用虚构数据检查刷新、增删表格行、切换论文、导出再导入和手机布局。不要把浏览器存储和测试下载物提交到仓库。
+
 ## 许可与来源
 
-[工作台内容](vault/)由 [han949 和项目贡献者](https://github.com/han949/obsidian-paper-workbench)提供，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。如需署名，可写「改编自 han949 等的《学术论文工作台》，CC BY 4.0」，附上来源、许可链接和改动说明。[工具代码](tools/)采用 [MIT 许可](tools/LICENSE)。外部链接指向的资料由相应作者或机构发布。
+[工作台内容](vault/)由 [han949 和项目贡献者](https://github.com/han949/obsidian-paper-workbench)提供，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。如需署名，可写「改编自 han949 等的《学术论文工作台》，CC BY 4.0」，附上来源、许可链接和改动说明。网页程序与[工具代码](tools/)采用 [MIT 许可](tools/LICENSE)。外部链接指向的资料由相应作者或机构发布。

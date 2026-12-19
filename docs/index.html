@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#205947">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>学术论文工作台</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="workspace">
+    <div id="shade" hidden></div>
+    <aside id="sidebar" aria-label="工作台导航">
+      <div class="brand"><img src="logo.svg" width="36" height="36" alt=""><strong>学术论文工作台</strong><button class="icon close-nav" data-action="nav" aria-label="收起导航" data-icon="x"></button></div>
+      <div class="side-scroll">
+        <div class="progress">
+          <div>论文进度 <span id="count"></span></div>
+          <progress id="progress" value="0" max="9" aria-label="已完成阶段"></progress>
+        </div>
+        <nav id="stages" aria-label="论文阶段"></nav>
+        <nav id="more" aria-label="专项工具">
+          <button data-action="section" data-value="review"><span data-icon="books"></span>综述专题</button>
+        </nav>
+      </div>
+      <footer>
+        <button data-action="help"><span data-icon="help"></span>使用说明</button>
+        <a href="https://github.com/han949/obsidian-paper-workbench" target="_blank" rel="noreferrer" aria-label="GitHub 开源项目" title="GitHub 开源项目" data-icon="github"></a>
+      </footer>
+    </aside>
+    <div id="main">
+      <header class="toolbar">
+        <button class="icon" data-action="nav" aria-label="切换导航" aria-controls="sidebar" data-icon="panel"></button>
+        <div class="divider"></div>
+        <button class="paper-picker" data-action="papers" aria-label="切换或新建论文">
+          <span data-icon="file"></span><span id="paper-name"></span><span data-icon="down"></span>
+        </button>
+        <div class="spacer"></div>
+        <button id="save-state" data-action="help" aria-label="查看本地保存说明"></button>
+        <button class="btn plain" data-action="import" title="导入 JSON 备份" aria-label="导入备份"><span data-icon="upload"></span><span>导入</span></button>
+        <button class="btn primary" data-action="export" aria-label="导出论文"><span data-icon="download"></span>导出<span data-icon="down"></span></button>
+      </header>
+      <main id="page" tabindex="-1"></main>
+      <noscript>请启用 JavaScript 后使用论文工作台。</noscript>
+    </div>
+  </div>
+  <section id="print"></section>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <input type="file" id="load" accept=".json,application/json" hidden>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="fields.js"></script>
+  <script src="guides.js"></script>
+  <script src="export.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,8 +1,19 @@
 # 学术论文工作台
 
-一套从研究构思到期刊发表的中文指南。每个阶段都有具体做法、完成标准和可以直接填写的模板。可在 GitHub 阅读，也可以下载为 Obsidian 仓库，跟进多篇论文。
+一套从研究构思到期刊发表的中文工作台。九个阶段都能直接填写，旁边可以查做法、看示例。网页可独立使用，也可以接入 Obsidian。
 
-**[下载 Obsidian 工作台 ZIP](https://github.com/han949/obsidian-paper-workbench/releases/latest/download/obsidian-paper-workbench.zip)**　·　[打开路线图](vault/00-论文发表路线图.md)　·　[查看完整案例](vault/示例/一篇评估论文的九个阶段.md)　·　[使用说明](vault/使用说明.md)
+**[打开网页，开始填写](https://han949.github.io/obsidian-paper-workbench/)**　·　[下载单文件离线版](https://github.com/han949/obsidian-paper-workbench/releases/latest/download/paper-workbench.html)　·　[下载 Obsidian 工作台 ZIP](https://github.com/han949/obsidian-paper-workbench/releases/latest/download/obsidian-paper-workbench.zip)
+
+## 网页怎么用
+
+1. 先写题目和研究问题。从左侧切换阶段，点「填写示例」查看虚构案例。需要多条文献、数据或审稿记录时，在表格下方添加行。
+2. 点击左上方的论文名称可新建或切换论文。「论文信息」可设置负责人、期限与下一步。每页末尾的「标记完成」会更新进度。
+3. 在右上角点「导出」。Word 和 Markdown 可以选择整篇或单页。选「打印」后可在系统窗口另存为 PDF。把导出的 Markdown 放入 Obsidian 工作台的「论文记录」文件夹，就能在进度表中查看。
+4. 换设备或在网页版与离线版之间转移内容时，先导出当前论文的 **JSON 备份**。在新环境点「导入」可恢复为一份独立记录。
+
+**保存位置**　草稿只保存在当前浏览器，不会自动同步、上传到 GitHub 或写入本地 Obsidian 库。无痕模式、清除网站数据、移动离线文件等可能使草稿不可用。建议定期备份。离线版只需用浏览器打开下载的 HTML 文件。
+
+[查看完整路线图](vault/00-论文发表路线图.md)　·　[查看 Obsidian 使用说明](vault/使用说明.md)
 
 ## 先用一道题试试
 
@@ -52,6 +63,6 @@
 
 欢迎通过 [Issues](https://github.com/han949/obsidian-paper-workbench/issues) 提供反馈，或按[贡献指南](CONTRIBUTING.md)提交改进。源码使用普通 Markdown 链接，[构建脚本](tools/build.py)会校验导航并为下载版生成 Obsidian 双向链接。
 
-[指南、模板、示例及进度表采用 CC BY 4.0](LICENSE)。[构建与测试代码采用 MIT 许可](tools/LICENSE)。
+[指南、模板、示例、插画及进度表采用 CC BY 4.0](LICENSE)。[网页程序、构建与测试代码采用 MIT 许可](tools/LICENSE)。
 
 *An open Chinese-language guide and Obsidian vault for academic writing, from research questions to peer review and publication.*
